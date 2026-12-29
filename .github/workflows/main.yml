@@ -16,12 +16,14 @@ jobs:
       - name: Unzip LOBDA Master Engine
         run: |
           rm -rf lobda_src
-          if [ -f "LOBDA_Master_Engine_v1.2 (1).zip" ]; then
+          if [ -f "LOBDA_Master_Engine_v1.3.zip" ]; then
+            unzip -o "LOBDA_Master_Engine_v1.3.zip" -d lobda_src
+          elif [ -f "LOBDA_Master_Engine_v1.2 (1).zip" ]; then
             unzip -o "LOBDA_Master_Engine_v1.2 (1).zip" -d lobda_src
           elif [ -f "LOBDA_Master_Engine_v1.2.zip" ]; then
             unzip -o "LOBDA_Master_Engine_v1.2.zip" -d lobda_src
           else
-            echo "ERROR: LOBDA_Master_Engine_v1.2 zip not found"
+            echo "ERROR: LOBDA_Master_Engine zip not found"
             exit 1
           fi
           PROJECT_DIR=$(find lobda_src -maxdepth 3 -name "settings.gradle" -exec dirname {} \; | head -n 1)
@@ -46,6 +48,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LOBDA-Master-Engine-v1.2-APK
+          name: LOBDA-Master-Engine-v1.3-APK
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
           
